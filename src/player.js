@@ -353,6 +353,16 @@ Namespace('Sequencer').Engine = (function() {
 
 		// On submit sequence clicked
 		$('#submit').on('click', () => _submitSequence());
+		$('#confirmBestScoreButton').on('click', function() {
+			_sendScores();
+			_end(true);
+		});
+		$('#cancelBestScoreButton').on('click', function() {
+			$('.confirmDialog').removeClass('show').attr('inert', 'true');
+			$('.confirmDialog').children('button').attr('tabindex', -1);
+			_closeResults();
+			$('#submit').focus();
+		});
 
 		// Keyboard navigation for tiles
 		$(document).on('keydown', '.tile', _keyDownEvent);
@@ -864,7 +874,11 @@ Namespace('Sequencer').Engine = (function() {
 		// Escape key to close
 		$(document).on('keydown.results', function(e) {
 			if (e.key === 'Escape') {
-				_closeResults();
+				if ($('.confirmDialog').hasClass('show')) {
+					$('#cancelBestScoreButton').trigger('click');
+				} else {
+					_closeResults();
+				}
 			}
 		});
 		
@@ -880,32 +894,19 @@ Namespace('Sequencer').Engine = (function() {
 			}
 		});
 		
-		// Perfect score button (Visit Score Screen)
+		// Visit score screen for a perfect score, or confirm finishing early
 		$('#submitScoreButton').on('click', function() {
-			// Perfect score - go to score screen
-			_sendScores();
-			_end(true);
-		});
-		
-		// Submit score button (finish with best score)
-		$('#submitScoreButton').on('click', function() {
+			if (results === _numTiles) {
+				_sendScores();
+				_end(true);
+				return;
+			}
 			$('#resultsHeader').remove();
 			$('.bestscore').html(highestScore + "%");
 			$('.confirmDialog').addClass('show');
 			$('.confirmDialog').removeAttr('inert');
 			$('.confirmDialog').children('button').attr('tabindex', 0);
-			
-			$('#confirmBestScoreButton').on('click', function() {
-				_sendScores();
-				_end(true);
-			});
-			
-			$('#cancelBestScoreButton').on('click', function() {
-				$('.confirmDialog').removeClass('show');
-				$('.confirmDialog').attr('inert', 'true');
-				$('.confirmDialog').children('button').attr('tabindex', -1);
-				_closeResults();
-			});
+			$('#cancelBestScoreButton').focus();
 		});
 		
 		$('#resultsButton').focus();

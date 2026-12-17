@@ -1504,6 +1504,10 @@ html, body {
 			transform: translateY(-2px);
 			box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 		}
+		&:focus {
+			outline: 3px solid $orange;
+			outline-offset: 2px;
+		}
 		&#cancelBestScoreButton {
 			background: $gray-500;
 
