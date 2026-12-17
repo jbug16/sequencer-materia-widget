@@ -1074,8 +1074,13 @@ html, body {
 			border-radius: 50%;
 			transition: all 0.2s ease;
 
-			&:hover {
+			&:hover, &:focus-visible {
 				background: rgba(255,255,255,0.2);
+			}
+
+			&:focus-visible {
+				outline: 3px solid $orange;
+				outline-offset: 2px;
 			}
 		}
 	}
