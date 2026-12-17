@@ -682,13 +682,15 @@ Namespace('Sequencer').Engine = (function() {
 		$('#next-to-keyboard').on('click', function() {
 			$('#page-how-to-play').addClass('hidden');
 			$('#page-keyboard').removeClass('hidden');
-			$('#start-game').focus();
+			$('#page-keyboard h4').focus();
+			$('.instructions-content').scrollTop(0);
 		});
 		// Previous button (Keyboard Controls -> How to Play)
 		$('#prev-to-how-to-play').on('click', function() {
 			$('#page-keyboard').addClass('hidden');
 			$('#page-how-to-play').removeClass('hidden');
-			$('#next-to-keyboard').focus();
+			$('#page-how-to-play h4').focus();
+			$('.instructions-content').scrollTop(0);
 		});
 		// Start Game button
 		$('#start-game').on('click', _closeInstructions);
