@@ -1020,6 +1020,17 @@ html, body {
 						}
 					}
 				}
+				@media (max-width: 480px) {
+					gap: 0.5rem;
+					.nav-button {
+						min-height: 44px;
+						padding: 0.5rem 0.75rem;
+						font-size: 0.9rem;
+						&.start-button {
+							white-space: nowrap;
+						}
+					}
+				}
 			}
 		}
 	}
