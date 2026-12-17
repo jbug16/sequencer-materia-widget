@@ -151,6 +151,7 @@ Namespace('Sequencer').Engine = (function() {
 		animation: 150,
 		sort: false, // Don't sort within the drag container
 		draggable: '.tile',
+		fallbackOnBody: true,
 		ghostClass: 'sortable-ghost',
 		chosenClass: 'sortable-chosen',
 		dragClass: 'sortable-drag',
@@ -171,6 +172,7 @@ Namespace('Sequencer').Engine = (function() {
 		animation: 150,
 		sort: true, // Allow sorting within the order area
 		draggable: '.tile',
+		fallbackOnBody: true,
 		ghostClass: 'sortable-ghost',
 		chosenClass: 'sortable-chosen',
 		dragClass: 'sortable-drag',

@@ -1702,19 +1702,23 @@ html, body {
 	}
 	.tile {
 		cursor: default;
-		pointer-events: none;
-
-		&:active, &.sortable-ghost {
-			~.tile {
-				pointer-events: all;
+	}
+	.tile.sortable-fallback {
+		opacity: 1 !important;
+		transition: none;
+		min-height: 0;
+		gap: 0.4rem;
+		padding: 0.5rem;
+		font-size: 0.8rem;
+		.tile-icon {
+			width: 20px;
+			height: 20px;
+			.question-mark {
+				font-size: 0.9rem;
 			}
 		}
-		&:has(~.tile:active, ~.tile.sortable-ghost) {
-			pointer-events: all;
-		}
-		
-		.tile-icon, .tile-handle {
-			pointer-events: all;
+		.tile-content {
+			font-weight: 300;
 		}
 	}
 }
