@@ -14,9 +14,10 @@ Namespace('Sequencer').Engine = (function() {
 	let _isListView = false; // true = organized grid/list view, false = jumbled pile view
 
 	const _keyboardInstructions = 'Use Tab to navigate between tiles. ' +
-		'Use Arrow keys to move tiles in/out of sequence and reorder. ' +
+		'Use Left and Right Arrow keys to switch between the tile bank and sequence. ' +
+		'Use Up and Down Arrow keys to reorder tiles in the sequence. ' +
 		'Press Enter to view clues. ' +
-		'Press Space to submit when ready. ' +
+		'Press Space to add or remove a tile from the sequence. ' +
 		'Press Ctrl+V (or Cmd+V) to toggle between jumbled pile and list view.';
 
 	// SortableJS instances
@@ -517,19 +518,19 @@ Namespace('Sequencer').Engine = (function() {
 
 			case 'ArrowRight':
 				e.preventDefault();
-				// Move tile to sequence if not already there
+				// Move focus to the sequence without moving the tile
 				if (!isInSequence) {
-					_moveTileToSequence(tileId);
+					_focusFirstTile('orderArea', 'Sequence area is empty.');
 				}
 				break;
 
 			case 'ArrowLeft':
 				e.preventDefault();
-				// Remove tile from sequence if it's there
+				// Move focus to the tile bank without moving the tile
 				if (isInSequence) {
-					_removeTileFromSequence(tileId);
+					_focusFirstTile('dragContainer', 'Tile bank is empty.');
 				}
-							break;
+				break;
 
 			case 'ArrowUp':
 				e.preventDefault();
@@ -565,6 +566,15 @@ Namespace('Sequencer').Engine = (function() {
 					_toggleListView();
 				}
 				break;
+		}
+	};
+
+	var _focusFirstTile = function(areaId, emptyMessage) {
+		const tile = document.getElementById(areaId).querySelector('.tile');
+		if (tile) {
+			tile.focus();
+		} else {
+			_assistiveStatusUpdate(emptyMessage);
 		}
 	};
 
