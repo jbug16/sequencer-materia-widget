@@ -967,6 +967,7 @@ Namespace('Sequencer').Engine = (function() {
 			name: _tiles[id].name,
 			clue: _tiles[id].clue
 		}));
+		$tileC.data('tileId', id);
 
 		// Remove old clue if exists
 		$('#clueHeader').remove();
@@ -977,9 +978,11 @@ Namespace('Sequencer').Engine = (function() {
 	};
 
 	var _closeClue = function() {
+		const tile = document.getElementById($('#clueHeader').data('tileId'));
 		$('#clueHeader').remove();
 		$('.fade').removeClass('active');
-		return $('.board').removeAttr('inert');
+		$('.board').removeAttr('inert');
+		if (tile) { tile.focus(); }
 	};
 
 	// Close submit sequence popup
