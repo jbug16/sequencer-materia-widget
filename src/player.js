@@ -972,7 +972,8 @@ Namespace('Sequencer').Engine = (function() {
 		$('#clueHeader').remove();
 		
 		// Add new clue to body
-		return $('body').append($tileC);
+		$('body').append($tileC);
+		$tileC.find('.clue-close').focus();
 	};
 
 	var _closeClue = function() {
