@@ -695,8 +695,8 @@ Namespace('Sequencer').Engine = (function() {
 		// Set up instruction navigation
 		_setupInstructionNavigation();
 
-		// Focus the first button for accessibility
-		$('#next-to-keyboard').focus();
+		// Focus the close button for accessibility
+		$('.instructions-close').focus();
 	};
 
 	var _setupInstructionNavigation = function() {
@@ -704,14 +704,14 @@ Namespace('Sequencer').Engine = (function() {
 		$('#next-to-keyboard').on('click', function() {
 			$('#page-how-to-play').addClass('hidden');
 			$('#page-keyboard').removeClass('hidden');
-			$('#page-keyboard h4').focus();
+			$('.instructions-close').focus();
 			$('.instructions-content').scrollTop(0);
 		});
 		// Previous button (Keyboard Controls -> How to Play)
 		$('#prev-to-how-to-play').on('click', function() {
 			$('#page-keyboard').addClass('hidden');
 			$('#page-how-to-play').removeClass('hidden');
-			$('#page-how-to-play h4').focus();
+			$('.instructions-close').focus();
 			$('.instructions-content').scrollTop(0);
 		});
 		// Start Game button
@@ -755,8 +755,8 @@ Namespace('Sequencer').Engine = (function() {
 		$('.board').attr('inert', 'true');
 		// Set up instruction navigation
 		_setupInstructionNavigation();
-		// Focus the first button for accessibility
-		$('#next-to-keyboard').focus();
+		// Focus the close button for accessibility
+		$('.instructions-close').focus();
 	};
 
 
