@@ -869,7 +869,7 @@ html, body {
 					text-align: center;
 				}
 				.instruction-steps {
-					margin-bottom: 2rem;
+					margin-bottom: 1rem;
 					.step {
 						display: flex;
 						align-items: flex-start;
@@ -925,10 +925,9 @@ html, body {
 					display: grid;
 					grid-template-columns: 1fr 1fr;
 					gap: 2rem;
-					margin-bottom: 2rem;
 					@media (max-width: 768px) {
 						grid-template-columns: 1fr;
-						gap: 1rem;
+						gap: 0;
 					}
 					.key-group {
 						.key-row {
